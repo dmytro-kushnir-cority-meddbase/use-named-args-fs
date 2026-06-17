@@ -46,7 +46,7 @@ type public UseNamedArgsCodeFixProvider() =
         let! syntaxRoot = context.Document.GetSyntaxRootAsync(context.CancellationToken)
 
         let diagnostic = Seq.head context.Diagnostics
-        let syntaxNode = syntaxRoot.FindNode(diagnostic.Location.SourceSpan)
+        let syntaxNode = syntaxRoot.FindNode(diagnostic.Location.SourceSpan, getInnermostNodeForTie = true)
 
         let! sema = context.Document.GetSemanticModelAsync(context.CancellationToken)
 
