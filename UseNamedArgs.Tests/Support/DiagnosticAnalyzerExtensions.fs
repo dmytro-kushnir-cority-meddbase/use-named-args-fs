@@ -17,10 +17,11 @@ module DiagnosticAnalyzerExtensions =
 
         member analyzer.Analyze(language: Document.Language, sources: seq<string>)
                                : Diagnostic[] =
-            analyzer.Analyze(Document.From(language, sources))
+            analyzer.Analyze(Document.From(language, sources), ?analyzerOptions = None)
 
 
-        member analyzer.Analyze(documents: seq<Document>)
+        member analyzer.Analyze(documents: seq<Document>,
+                               ?analyzerOptions: AnalyzerOptions)
                                : Diagnostic[] =
 
             let compilations =
@@ -45,7 +46,10 @@ module DiagnosticAnalyzerExtensions =
 
             let analyzerDiagnostics =
                compilations
-               |> Seq.map (_.WithAnalyzers(ImmutableArray.Create(analyzer)))
+               |> Seq.map (fun compilation ->
+                    match analyzerOptions with
+                    | Some opts -> compilation.WithAnalyzers(ImmutableArray.Create(analyzer), opts)
+                    | None      -> compilation.WithAnalyzers(ImmutableArray.Create(analyzer)))
                |> Seq.collect (_.GetAnalyzerDiagnosticsAsync().Result)
                |> Seq.filter (fun diagnostic ->
                     let location = diagnostic.Location
@@ -57,3 +61,10 @@ module DiagnosticAnalyzerExtensions =
                |> Array.ofSeq
 
             analyzerDiagnostics
+
+
+        member analyzer.AnalyzeWithOptions(language: Document.Language,
+                                           sources: seq<string>,
+                                           analyzerOptions: AnalyzerOptions)
+                                           : Diagnostic[] =
+            analyzer.Analyze(Document.From(language, sources), analyzerOptions)

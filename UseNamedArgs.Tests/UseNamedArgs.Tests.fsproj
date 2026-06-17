@@ -13,10 +13,12 @@
         <Compile Include="Support\Assert.fs" />
         <Compile Include="Support\CSharpProgram.fs" />
         <Compile Include="Support\DocumentCreationExtensions.fs" />
+        <Compile Include="Support\TestAnalyzerConfigOptions.fs" />
         <Compile Include="Support\DiagnosticAnalyzerExtensions.fs" />
         <Compile Include="Analysis\Support\ExpectedDiagnostic.fs" />
         <Compile Include="Analysis\Support\DiagnosticAsserts.fs" />
         <Compile Include="Analysis\AnalyzerTests.fs" />
+        <Compile Include="Analysis\ExclusionTests.fs" />
         <Compile Include="CodeFix\Support\SourceCodeAsserts.fs" />
         <Compile Include="CodeFix\Support\DocumentExtensions.fs" />
         <Compile Include="CodeFix\CodeFixProviderTests.fs" />

@@ -58,6 +58,15 @@ type public UseNamedArgsAnalyzer() =
             ()
 
         | OK invocationAnalysis ->
+            // Read exclusion config from .editorconfig for this file.
+            let exclusionConfig =
+                context.Options.AnalyzerConfigOptionsProvider.GetOptions(context.Node.SyntaxTree)
+                |> ExclusionConfig.fromOptions
+
+            if ExclusionConfig.shouldExclude invocationAnalysis.MethodSymbol exclusionConfig
+            then ()
+            else
+
             let suggestedNamedArguments = invocationAnalysis.SuggestNamedArgument()
             match suggestedNamedArguments with
             | StopAnalysis

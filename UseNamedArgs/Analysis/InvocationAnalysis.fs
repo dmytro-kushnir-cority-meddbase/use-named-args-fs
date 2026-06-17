@@ -88,7 +88,8 @@ type InvocationAnalysis private(_sema: SemanticModel,
                 StopAnalysis
 
 
-    member this.MethodName: string = sprintf "%s.%s"_methodSymbol.ContainingType.Name _methodSymbol.Name
+    member this.MethodName:   string        = sprintf "%s.%s" _methodSymbol.ContainingType.Name _methodSymbol.Name
+    member this.MethodSymbol: IMethodSymbol = _methodSymbol
 
 
     /// <summary>

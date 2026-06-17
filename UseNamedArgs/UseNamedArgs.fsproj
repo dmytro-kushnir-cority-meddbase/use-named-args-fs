@@ -9,6 +9,7 @@
         <Compile Include="Analysis\ArgumentSyntaxNode.fs" />
         <Compile Include="Analysis\ParameterInfo.fs"/>
         <Compile Include="Analysis\InvocationAnalysis.fs" />
+        <Compile Include="Analysis\ExclusionConfig.fs" />
         <Compile Include="DiagnosticDescriptors.fs" />
         <Compile Include="UseNamedArgsAnalyzer.fs" />
         <Compile Include="UseNamedArgsCodeFixProvider.fs"/>
