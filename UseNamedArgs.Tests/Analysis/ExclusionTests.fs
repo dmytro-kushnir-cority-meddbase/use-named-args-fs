@@ -11,8 +11,8 @@ open UseNamedArgs.Tests.Support
 // These tests verify that exclusions via .editorconfig keys suppress the diagnostic.
 //
 // Exclusion keys:
-//   dotnet_diagnostic.UseNamedArgs.exclude_methods    = TypeName.Method, Method
-//   dotnet_diagnostic.UseNamedArgs.exclude_types      = Namespace.Type, Type
+//   dotnet_diagnostic.UseNamedArgs.exclude_methods    = TypeName.Method|Method
+//   dotnet_diagnostic.UseNamedArgs.exclude_types      = Namespace.Type|Type
 //   dotnet_diagnostic.UseNamedArgs.exclude_namespaces = My.Namespace
 //
 // The test harness supplies these via TestAnalyzerOptions, which mirrors what
@@ -99,7 +99,7 @@ type ExclusionTests() =
     member _.``Exclude comma-separated list — matching entry suppresses diagnostic``() =
         let diagnostics =
             ExclusionDiagnostics.Of [
-                "dotnet_diagnostic.UseNamedArgs.exclude_methods", "Unrelated, Wombat.Gork, AnotherMethod"
+                "dotnet_diagnostic.UseNamedArgs.exclude_methods", "Unrelated|Wombat.Gork|AnotherMethod"
             ]
         Assert.Empty(diagnostics)
 

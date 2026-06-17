@@ -9,11 +9,12 @@ open Microsoft.CodeAnalysis.Diagnostics
 //
 // Supported keys (place under [*.cs] in .editorconfig):
 //
-//   dotnet_diagnostic.UseNamedArgs.exclude_methods    = TypeName.MethodName, AnotherMethod
-//   dotnet_diagnostic.UseNamedArgs.exclude_types      = Namespace.ClassName, SimpleClassName
-//   dotnet_diagnostic.UseNamedArgs.exclude_namespaces = My.Namespace, System
+//   dotnet_diagnostic.UseNamedArgs.exclude_methods    = TypeName.MethodName|AnotherMethod
+//   dotnet_diagnostic.UseNamedArgs.exclude_types      = Namespace.ClassName|SimpleClassName
+//   dotnet_diagnostic.UseNamedArgs.exclude_namespaces = My.Namespace|System
 //
-// Each value is a comma-separated list of tokens matched against the invoked symbol.
+// Each value is a pipe-separated (|) list of tokens matched against the invoked symbol.
+// Commas are not used because editorconfig parsers treat them as syntax errors in values.
 // Matching rules:
 //   exclude_methods:    token == method name
 //                    OR token == "TypeName.MethodName"
@@ -42,7 +43,7 @@ module ExclusionConfig =
 
 
     let private parseList (s: string) =
-        s.Split(',')
+        s.Split('|')
         |> Array.map (fun x -> x.Trim())
         |> Array.filter (fun x -> x.Length > 0)
         |> Set.ofArray
